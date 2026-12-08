@@ -4,10 +4,11 @@ Thanks for your interest in contributing to a Briar Systems project.
 
 ## Workflow
 - Open or find an issue first. Substantial work should be tracked by an issue before a pull request.
-- Branch from `dev` using `feat/<n>` or `fix/<n>`. Hotfixes branch from `main`.
+- Branch from `main` using `feat/<n>` or `fix/<n>`. `main` is the only long-lived branch.
 - Write commit messages as [Conventional Commits](https://www.conventionalcommits.org), in the form under [Commits](#commits).
 - Open a draft pull request early, link it to its issue with `Closes #<n>`, and mark it ready when the work is complete.
-- Pull requests merge into `dev`. `main` takes integration merges from `dev` for releases.
+- Pull requests squash merge into `main`, so the pull request title is the conventional commit.
+- A dependency pin names a release version, or a commit on the dependency's `main` when no release carries the change yet. Never a branch, and never a commit that lives only on a feature branch.
 
 ## Commits
 Commits are small, self-contained, and conventional. The issue number is the scope, and nothing else is:
@@ -50,7 +51,7 @@ Repositories strictly follow [semantic versioning](https://semver.org/) (`vMAJOR
 - `MINOR`: backward-compatible new features, capabilities, or performance enhancements
 - `PATCH`: backward-compatible fixes, documentation, and internal maintenance
 
-SemVer magnitude is tracked directly on issues and pull requests via conventional commit scopes and issue tags, and releases are tagged on `main` following integration merges from `dev`.
+SemVer magnitude is tracked directly on issues and pull requests via conventional commit scopes and issue tags, and a release is a `chore(release): <version>` pull request into `main` whose merge commit is tagged `v<version>`. CD refuses a tag that is not on `main`.
 
 ## Before you push
 - Keep changes small and self-contained.
