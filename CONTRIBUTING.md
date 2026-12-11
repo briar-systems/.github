@@ -42,6 +42,19 @@ Issues follow an orthogonal, faceted tagging system across five sets:
 
 Tags mix and match across sets (for example, `patch`, `fix`, `tooling`). When filing an issue, select the applicable tags in the sidebar.
 
+Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments:
+- Priority
+  - `Urgent`: wrong output or crashes users hit now, a broken release or broken CI on `main`, a security hole, or anything tagged `critical`.
+  - `High`: blocks other work (the issues a `blocked` issue waits on, or items in an active epic's current release), or work in hedge or laurel.
+  - `Medium`: ordinary backlog the project wants done.
+  - `Low`: nice to have or speculative.
+- Effort
+  - `Low`: one small pull request in one module, roughly hours.
+  - `Medium`: a real pull request touching several files or a subsystem, possibly a release chain.
+  - `High`: several pull requests, cross-repository work, design work, or an epic. An epic's effort is its whole remaining scope.
+
+`parked` does not decide priority. A parked issue is judged on its merits like any other. The start and target date fields are not used.
+
 ## Status
 There are no milestones. Work in flight is an open draft pull request. `parked` marks an issue deliberately set aside until something changes, with the condition for picking it back up in a comment. Every other open issue is backlog. `blocked` is a label for a state, and SemVer comes from labels.
 
