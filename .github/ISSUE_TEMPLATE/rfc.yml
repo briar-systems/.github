@@ -1,0 +1,41 @@
+name: RFC
+description: Design discussion that decides before code
+title: "rfc: "
+type: RFC
+labels: ["minor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        After filing, set **Priority** and **Effort** in the sidebar (rubric in CONTRIBUTING.md).
+        Priority: Urgent (users hit it now, broken release or CI), High (blocks other work), Medium (ordinary backlog), Low (nice to have or speculative).
+        Effort: Low (one small PR, hours), Medium (a real PR or a subsystem), High (multi-PR, cross-repo, or design work).
+        Labels: magnitude (`patch`, `minor`, `major`), plus `blocked`, `security`, `removal` or `parked` when they apply.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What forces a decision.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The proposed direction, contract, and trade-offs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other directions considered and why not.
+    validations:
+      required: false
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: What must be resolved before implementation.
+    validations:
+      required: false

@@ -33,18 +33,33 @@ chore(release): 1.2.0
 ```
 
 ## Issues
-Issues follow an orthogonal, faceted tagging system across five sets:
+Every issue has an issue type, and the type is the conventional commit type its pull request will land as:
+
+| Type | Lands as | For |
+|---|---|---|
+| `Fix` | `fix` | a defect, crash, or behaviour contradicting the specification |
+| `Feature` | `feat` | a new capability or behaviour |
+| `Chore` | `chore` (or `ci`, `refactor`) | upkeep, dependency moves, refactoring, tooling, CI |
+| `Docs` | `docs` | documentation only |
+| `Perf` | `perf` | speed, size, or memory work, including a performance defect |
+| `Test` | `test` | tests and test harnesses |
+| `Epic` | none | an umbrella tracking native sub-issues |
+| `RFC` | none | a design discussion that decides before code |
+
+Where an issue could be read two ways, pick the type its pull request would carry. The issue forms set the type. `gh issue create` cannot set one, so set it afterwards with the issue's node id and the type's id (from `gh api graphql -f query='{organization(login:"briar-systems"){issueTypes(first:20){nodes{id name}}}}'`):
+
+```
+gh api graphql -f query='mutation{updateIssueIssueType(input:{issueId:"<issue node id>",issueTypeId:"<type id>"}){clientMutationId}}'
+```
+
+Labels carry what the type does not:
 - SemVer magnitude: `patch`, `minor`, `major`
-- Kind of work: `feature`, `fix`, `removal`, `chore`, `performance`
-- Where (domain or location): `testing`, `tooling`, `doc` (omitted for core code)
-- Severity and state: `critical`, `blocked`, `security`
-- Discussion: `discussion` (design proposals, RFCs, and open debates)
+- State: `blocked`, `parked`
+- `security` for a security-relevant issue, and `removal` for work that takes something out
 
-Tags mix and match across sets (for example, `patch`, `fix`, `tooling`). When filing an issue, select the applicable tags in the sidebar.
-
-Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments:
+Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments. The fields are visible to organization members only, so a maintainer sets them when an outside contributor cannot:
 - Priority
-  - `Urgent`: wrong output or crashes users hit now, a broken release or broken CI on `main`, a security hole, or anything tagged `critical`.
+  - `Urgent`: wrong output or crashes users hit now, a broken release or broken CI on `main`, or a security hole.
   - `High`: blocks other work (the issues a `blocked` issue waits on, or items in an active epic's current release), or work in hedge or laurel.
   - `Medium`: ordinary backlog the project wants done.
   - `Low`: nice to have or speculative.
@@ -56,7 +71,7 @@ Every issue also sets the organization's two issue fields in the sidebar, judged
 `parked` does not decide priority. A parked issue is judged on its merits like any other. The start and target date fields are not used.
 
 ## Status
-There are no milestones. Work in flight is an open draft pull request. `parked` marks an issue deliberately set aside until something changes, with the condition for picking it back up in a comment. Every other open issue is backlog. `blocked` is a label for a state, and SemVer comes from labels.
+There are no milestones. Work in flight is an open draft pull request. `parked` marks an issue deliberately set aside until something changes, with the condition for picking it back up in a comment. Every other open issue is backlog. `blocked` is a label for a state, and SemVer comes from the magnitude labels.
 
 ## Versioning
 Repositories strictly follow [semantic versioning](https://semver.org/) (`vMAJOR.MINOR.PATCH`):
