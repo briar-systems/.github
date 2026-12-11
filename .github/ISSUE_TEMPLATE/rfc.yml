@@ -8,8 +8,8 @@ body:
     attributes:
       value: |
         After filing, set **Priority** and **Effort** in the sidebar (rubric in CONTRIBUTING.md).
-        Priority: Urgent (users hit it now, broken release or CI), High (blocks other work), Medium (ordinary backlog), Low (nice to have or speculative).
-        Effort: Low (one small PR, hours), Medium (a real PR or a subsystem), High (multi-PR, cross-repo, or design work).
+        Priority: P H (users hit it now, broken release or CI, or blocks other work), P M (ordinary backlog), P L (nice to have or speculative).
+        Effort: E L (one small PR, hours), E M (a real PR or a subsystem), E H (multi-PR, cross-repo, or design work).
         Labels: magnitude (`patch`, `minor`, `major`), plus `blocked`, `security`, `removal` or `parked` when they apply.
   - type: textarea
     id: problem

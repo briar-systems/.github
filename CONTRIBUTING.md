@@ -59,14 +59,13 @@ Labels carry what the type does not:
 
 Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments. The fields are visible to organization members only, so a maintainer sets them when an outside contributor cannot:
 - Priority
-  - `Urgent`: wrong output or crashes users hit now, a broken release or broken CI on `main`, or a security hole.
-  - `High`: blocks other work (the issues a `blocked` issue waits on, or items in an active epic's current release), or work in hedge or laurel.
-  - `Medium`: ordinary backlog the project wants done.
-  - `Low`: nice to have or speculative.
+  - `P H`: wrong output or crashes users hit now, a broken release or broken CI on `main`, a security hole, work that blocks other work (the issues a `blocked` issue waits on, or items in an active epic's current release), or work in hedge or laurel.
+  - `P M`: ordinary backlog the project wants done.
+  - `P L`: nice to have or speculative.
 - Effort
-  - `Low`: one small pull request in one module, roughly hours.
-  - `Medium`: a real pull request touching several files or a subsystem, possibly a release chain.
-  - `High`: several pull requests, cross-repository work, design work, or an epic. An epic's effort is its whole remaining scope.
+  - `E L`: one small pull request in one module, roughly hours.
+  - `E M`: a real pull request touching several files or a subsystem, possibly a release chain.
+  - `E H`: several pull requests, cross-repository work, design work, or an epic. An epic's effort is its whole remaining scope.
 
 `parked` does not decide priority. A parked issue is judged on its merits like any other. The start and target date fields are not used.
 
