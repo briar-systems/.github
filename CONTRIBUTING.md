@@ -57,7 +57,7 @@ Labels carry what the type does not:
 - State: `blocked`, `parked`
 - `security` for a security-relevant issue, and `removal` for work that takes something out
 
-Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments. The fields are visible to organization members only, so a maintainer sets them when an outside contributor cannot:
+Every issue also sets the organization's two issue fields in the sidebar, judged from what the issue says and its latest comments. A maintainer sets them when an outside contributor cannot:
 - Priority
   - `P H`: wrong output or crashes users hit now, a broken release or broken CI on `main`, a security hole, work that blocks other work (the issues a `blocked` issue waits on, or items in an active epic's current release), or work in hedge or laurel.
   - `P M`: ordinary backlog the project wants done.
